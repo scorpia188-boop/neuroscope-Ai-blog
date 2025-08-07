@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuroscope-AI | L'IA décryptée pour tous</title>
+    <meta name="description" content="Blog francophone expert en IA : tutoriels, analyses et ressources pratiques pour débutants et professionnels">
+    <meta name="keywords" content="IA, intelligence artificielle, blog IA, apprentissage IA, neuroscope, IA française">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://neuroscope-ai.fr/">
+    <meta property="og:title" content="Neuroscope-AI | L'IA décryptée pour tous">
+    <meta property="og:description" content="Le blog francophone de référence sur l'intelligence artificielle pour débutants et professionnels">
+    <meta property="og:image" content="https://neuroscope-ai.fr/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://neuroscope-ai.fr/">
+    <meta property="twitter:title" content="Neuroscope-AI | L'IA décryptée pour tous">
+    <meta property="twitter:description" content="Le blog francophone de référence sur l'intelligence artificielle pour débutants et professionnels">
+    <meta property="twitter:image" content="https://neuroscope-ai.fr/twitter-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXX');
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">
+                    <div class="logo-icon">N</div>
+                    Neuroscope<span>.AI</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#labo-xai">Labo XAI</a>
+                    <a href="#ia-en-action">IA en Action</a>
+                    <a href="#comparatifs">Comparatifs</a>
+                    <a href="#ethique">Éthique</a>
+                    <a href="#business">Business</a>
+                    <a href="#premium" class="premium-badge">Premium</a>
+                </div>
+                
+                <div class="header-actions">
+                    <button id="theme-toggle" class="theme-toggle">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <a href="#newsletter" class="cta-button">Rejoindre</a>
+                    <button class="mobile-menu-btn">☰</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Décryptez l'IA avec <span>Neuroscope</span></h1>
+                    <p>Analyses techniques · Études sectorielles · Ressources pratiques pour tous les niveaux</p>
+                    <div class="hero-buttons">
+                        <a href="#articles" class="btn btn-primary">Commencer gratuitement</a>
+                        <a href="#newsletter" class="btn btn-secondary">S'abonner à la newsletter</a>
+                    </div>
+                </div>
+                
+                <div class="code-preview floating">
+                    <div class="code-header">
+                        <div class="code-dot dot-red"></div>
+                        <div class="code-dot dot-yellow"></div>
+                        <div class="code-dot dot-green"></div>
+                    </div>
+                    <div class="code-content">
+                        <span class="code-comment">// Exemple de prompt expert</span><br>
+                        const prompt = <span class="code-string">`En tant que spécialiste en IA médicale,<br>
+analyse cette étude clinique en identifiant :<br>
+1. Les biais potentiels dans les données<br>
+2. Les implications éthiques<br>
+3. Les opportunités d'automatisation<br>
+`</span>;
+                    </div>
+                    <p class="code-footer">
+                        Neuroscope décode la complexité technique pour vos besoins métiers
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Articles -->
+    <section class="section" id="articles">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Articles populaires</h2>
+                <a href="/blog" class="section-link">
+                    Voir tous les articles 
+                    <span>→</span>
+                </a>
+            </div>
+            
+            <div class="articles-grid">
+                <!-- Articles will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section categories" id="categories">
+        <div class="container">
+            <h2 class="section-title section-title-center">Explorez nos univers</h2>
+            
+            <div class="categories-grid">
+                <!-- Categories will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" id="newsletter">
+        <div class="container newsletter-container">
+            <h2 class="newsletter-title">Les 5 IA qui ont changé la semaine</h2>
+            <p class="newsletter-subtitle">Recevez chaque vendredi notre sélection exclusive dans votre boîte mail</p>
+            
+            <form class="newsletter-form" id="newsletterForm">
+                <input 
+                    type="email" 
+                    class="newsletter-input" 
+                    placeholder="Votre email professionnel"
+                    required
+                >
+                <button type="submit" class="newsletter-button">S'abonner gratuitement</button>
+            </form>
+            
+            <p class="newsletter-note">🔒 100% sécurisé · Désabonnement en 1 clic · Newsletter gratuite</p>
+        </div>
+    </section>
+
+    <!-- Premium Section -->
+    <section class="premium" id="premium">
+        <div class="container">
+            <div class="premium-content">
+                <div class="premium-badge">Contenu Premium</div>
+                <h2>Accédez à nos ressources exclusives</h2>
+                <p>Formations avancées, templates professionnels, prompts optimisés et analyses sectorielles complètes</p>
+                
+                <div class="premium-features">
+                    <div class="feature">
+                        <i class="fas fa-lock"></i>
+                        <h3>Bibliothèque de prompts</h3>
+                        <p>200+ prompts optimisés pour ChatGPT, Midjourney et autres IA</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-video"></i>
+                        <h3>Formations vidéo</h3>
+                        <p>Accès à nos cours sur le prompt engineering et les LLMs</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-file-pdf"></i>
+                        <h3>Ressources téléchargeables</h3>
+                        <p>Modèles Excel, checklists et guides pratiques</p>
+                    </div>
+                </div>
+                
+                <a href="#premium" class="btn btn-premium">Débloquer l'accès premium</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Footer content -->
+            </div>
+            
+            <div class="copyright">
+                <p>© <span id="current-year"></span> Neuroscope-AI. Tous droits réservés.</p>
+                <div class="footer-links">
+                    <a href="/mentions-legales">Mentions légales</a>
+                    <a href="/confidentialite">Politique de confidentialité</a>
+                    <a href="/cookies">Politique cookies</a>
+                    <a href="/sitemap.xml">Plan du site</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Install PWA Banner -->
+    <div id="pwa-install-banner" class="pwa-banner">
+        <div class="pwa-content">
+            <i class="fas fa-mobile-alt"></i>
+            <p>Installez Neuroscope-AI sur votre écran d'accueil</p>
+        </div>
+        <div class="pwa-actions">
+            <button id="pwa-install-btn">Installer</button>
+            <button id="pwa-dismiss-btn">Plus tard</button>
+        </div>
+    </div>
+
+    <!-- External JS -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

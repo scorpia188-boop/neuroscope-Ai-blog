@@ -1,0 +1,231 @@
+// ===== app.js =====
+// Tout le code JavaScript combiné
+
+// Partie 1: Code principal de l'application
+document.addEventListener('DOMContentLoaded', () => {
+    // Set current year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const currentTheme = localStorage.getItem('theme') || (prefersDarkScheme.matches ? 'dark' : 'light');
+    
+    if (currentTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        if (currentTheme === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+    
+    // Load articles dynamically
+    const articlesGrid = document.querySelector('.articles-grid');
+    const categoriesGrid = document.querySelector('.categories-grid');
+    
+    // Sample articles data
+    const articles = [
+        {
+            id: 1,
+            title: "GPT-5 vs Gemini Pro : le match technique détaillé",
+            excerpt: "Analyse comparative approfondie des architectures et cas d'usage business avec benchmarks exclusifs.",
+            category: "Comparatifs Tech",
+            readTime: "8 min",
+            date: "15 août 2025"
+        },
+        {
+            id: 2,
+            title: "Monétisation éthique en 2025 : 7 stratégies rentables",
+            excerpt: "Guide complet avec templates pour créateurs de contenu IA. Inclut des études de cas récents.",
+            category: "Business Toolkit",
+            readTime: "12 min",
+            date: "10 août 2025"
+        },
+        {
+            id: 3,
+            title: "L'IA Act européen décrypté pour les PME",
+            excerpt: "Ce que les entreprises doivent savoir pour se conformer aux nouvelles régulations. Avec checklist pratique.",
+            category: "Éthique & Société",
+            readTime: "10 min",
+            date: "5 août 2025"
+        }
+    ];
+    
+    // Sample categories data
+    const categories = [
+        { id: 1, title: "Labo XAI", icon: "🔬", desc: "Décryptage technique des algorithmes" },
+        { id: 2, title: "IA en Action", icon: "🚀", desc: "Études sectorielles et ROI" },
+        { id: 3, title: "Prompt Engineering", icon: "🎯", desc: "Techniques avancées et templates" },
+        { id: 4, title: "Éthique & Société", icon: "🌍", desc: "Enjeux réglementaires et impact" },
+        { id: 5, title: "Business Toolkit", icon: "💼", desc: "Ressources opérationnelles" },
+        { id: 6, title: "NeuroCommunity", icon: "👥", desc: "Événements et échanges" }
+    ];
+    
+    // Render articles
+    articles.forEach(article => {
+        const articleCard = document.createElement('div');
+        articleCard.className = 'article-card';
+        articleCard.innerHTML = `
+            <div class="article-image"></div>
+            <div class="article-content">
+                <span class="article-tag">${article.category}</span>
+                <h3 class="article-title">${article.title}</h3>
+                <p class="article-excerpt">${article.excerpt}</p>
+                <div class="article-footer">
+                    <span class="article-time">⏱️ ${article.readTime} de lecture</span>
+                    <a href="/article/${article.id}" class="article-link">Lire l'article <span>→</span></a>
+                </div>
+            </div>
+        `;
+        articlesGrid.appendChild(articleCard);
+    });
+    
+    // Render categories
+    categories.forEach(category => {
+        const categoryCard = document.createElement('a');
+        categoryCard.className = 'category-card';
+        categoryCard.href = `/category/${category.id}`;
+        categoryCard.innerHTML = `
+            <div class="category-icon">${category.icon}</div>
+            <h3 class="category-title">${category.title}</h3>
+            <p class="category-desc">${category.desc}</p>
+        `;
+        categoriesGrid.appendChild(categoryCard);
+    });
+    
+    // Newsletter form handling
+    const newsletterForm = document.getElementById('newsletterForm');
+    newsletterForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = newsletterForm.querySelector('input[type="email"]').value;
+        
+        // Simulate API call
+        try {
+            newsletterForm.innerHTML = `
+                <div class="newsletter-success">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Merci pour votre inscription !</h3>
+                    <p>Un email de confirmation a été envoyé à <strong>${email}</strong></p>
+                </div>
+            `;
+        } catch (error) {
+            newsletterForm.innerHTML = `
+                <div class="newsletter-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <p>Une erreur s'est produite. Veuillez réessayer.</p>
+                    <button class="btn btn-secondary" onclick="location.reload()">Réessayer</button>
+                </div>
+            `;
+        }
+    });
+    
+    // PWA Installation
+    let deferredPrompt;
+    const pwaBanner = document.getElementById('pwa-install-banner');
+    const pwaInstallBtn = document.getElementById('pwa-install-btn');
+    const pwaDismissBtn = document.getElementById('pwa-dismiss-btn');
+    
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        
+        // Show banner after 5 seconds
+        setTimeout(() => {
+            pwaBanner.classList.add('show');
+        }, 5000);
+    });
+    
+    pwaInstallBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            pwaBanner.classList.remove('show');
+        }
+    });
+    
+    pwaDismissBtn.addEventListener('click', () => {
+        pwaBanner.classList.remove('show');
+        localStorage.setItem('pwaDismissed', 'true');
+    });
+    
+    // Check if user already dismissed
+    if (localStorage.getItem('pwaDismissed') === 'true') {
+        pwaBanner.style.display = 'none';
+    }
+    
+    // Mobile menu toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+        navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    });
+});
+
+// Partie 2: Service Worker (PWA)
+// ===== sw.js =====
+const CACHE_NAME = 'neuroscope-ai-v1';
+const urlsToCache = [
+  '/',
+  '/index.html',
+  '/styles.css',
+  '/app.js',
+  '/manifest.json'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => {
+        return cache.addAll(urlsToCache);
+      })
+  );
+});
+
+self.addEventListener('fetch', event => {
+  event.respondWith(
+    caches.match(event.request)
+      .then(response => {
+        if (response) {
+          return response;
+        }
+        return fetch(event.request);
+      })
+  );
+});
+
+self.addEventListener('activate', event => {
+  const cacheWhitelist = [CACHE_NAME];
+  event.waitUntil(
+    caches.keys().then(cacheNames => {
+      return Promise.all(
+        cacheNames.map(cacheName => {
+          if (cacheWhitelist.indexOf(cacheName) === -1) {
+            return caches.delete(cacheName);
+          }
+        })
+      );
+    })
+  );
+});
+
+// Enregistrer le service worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/app.js') // On enregistre le même fichier
+      .then(registration => {
+        console.log('Service Worker enregistré avec succès!');
+      })
+      .catch(error => {
+        console.log("Échec de l'enregistrement du Service Worker:", error);
+      });
+  });
+}
